@@ -2,6 +2,9 @@
 .DS_Store
 Thumbs.db
 
+# Office lock files (Word/Excel leave these beside an open document)
+~$*
+
 # IDE
 .idea/
 .vscode/
