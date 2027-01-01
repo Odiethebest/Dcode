@@ -2,7 +2,8 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { externalKeywordBaseline, h1Report, suiteSummary } from '@/demo/evalSnapshot';
+import { deployedSynthesis } from '@/demo/deployment';
+import { externalKeywordBaseline, h1Report, snapshotSource, suiteSummary } from '@/demo/evalSnapshot';
 import { RUN_GROUNDEDNESS_BAR } from '@/demo/runGuardrail';
 import LandingPage from '@/pages/LandingPage';
 
@@ -33,6 +34,14 @@ describe('LandingPage', () => {
   beforeEach(() => mockReducedMotion());
   afterEach(() => {
     vi.clearAllMocks();
+  });
+
+  it('says the live demo runs a different synthesis model than the evaluation', () => {
+    const { container } = renderLanding();
+    expect(deployedSynthesis).not.toBe(snapshotSource.synthesis);
+    expect(container).toHaveTextContent(
+      `Recorded with ${snapshotSource.synthesis}; the live demo now answers with ${deployedSynthesis}, which was not evaluated.`
+    );
   });
 
   it('leads with the hero promise', () => {

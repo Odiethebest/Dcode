@@ -82,7 +82,7 @@ Same `EMBEDDING_*` / `RERANKER_*` / `INTERNAL_API_KEY` / `DATABASE_URL` /
 | `RETRIEVAL_BASE_URL` | `http://api.railway.internal:8000` |
 | `WORKDIR_BASE` | `/data/workdirs` — the volume's mount path, and not under `/tmp` |
 | `WORKDIR_MAX_REPOS` | a number the volume can hold. `0` never evicts, which is how the volume fills; read `Deploy.md` §6 PR 5 for what eviction costs |
-| `SYNTHESIS_MODEL`, `OPENAI_API_KEY` | `gpt-4o-mini` and your key, to get prose answers rather than the rule-based template |
+| `SYNTHESIS_MODEL`, `OPENAI_API_KEY` | `gpt-6-luna` and your key, to get prose answers rather than the rule-based template |
 | `AGENT_REQUEST_BUDGET_SECONDS`, `SSE_HEARTBEAT_SECONDS` | `240`, `20`. Both sized against the platform's request limits (`Deploy.md` R-2) |
 
 `EMBEDDING_DIM` is needed here too. The agent does not read it directly, but

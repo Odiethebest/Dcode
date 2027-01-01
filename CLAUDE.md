@@ -76,6 +76,9 @@ that stay true no matter which PR is in flight.
    `results/eval-h1-repeat3-2026-07-31/` and is a claim about *that* configuration.
    Substituting a model without saying so on the landing page and `/methodology`
    is the same class of error as hand-typing a figure into prose. `Deploy.md` §2.
+   One substitution is declared: OpenAI shuts `gpt-4o-mini` down on 2027-01-14, so
+   the deployed synthesis model is `gpt-6-luna`. Both pages say so, from
+   `apps/frontend/src/demo/deployment.ts`.
 2. **The local multi-container path must not regress.** All four modes keep
    working: stub, Docker sidecars, host sidecars, and the new API-provider mode.
    `apps/embedding/`, `apps/reranker/`, the Compose profiles, the host scripts,

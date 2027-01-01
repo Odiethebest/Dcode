@@ -94,6 +94,14 @@ Silently deploying different models under the same numbers is the single most
 damaging thing this workstream could do. It is not a performance question; it is
 the same class of error as hand-typing a figure into prose.
 
+**Declared substitution, 2027-01-02.** OpenAI shuts `gpt-4o-mini` down on
+2027-01-14 and names `gpt-6-luna` as the replacement, so option 2 applies: the
+deployed synthesis model is `gpt-6-luna`, and the landing page and `/methodology`
+say that the figures were recorded with `gpt-4o-mini`. The recorded run is not
+changed or re-run. Deploy the code first and then set `SYNTHESIS_MODEL=gpt-6-luna`
+on the agent: older code sends `max_tokens`, which GPT-6 models may reject, and a
+rejected call falls back to the template answer without an error in the UI.
+
 **A caveat that is not resolved.** Serving the same weights through a provider's
 API is not bit-identical to serving them locally: batching, quantization, and
 model-version pinning are the provider's decisions, not ours. Parity of *model
@@ -659,7 +667,7 @@ as if it were.
   restated here.
 - **Reranking** runs per query over a candidate list capped by
   `RERANKER_CANDIDATE_LIMIT` (default 16).
-- **Synthesis** is one `gpt-4o-mini` call per query, bounded by
+- **Synthesis** is one `gpt-6-luna` call per query, bounded by
   `SYNTHESIS_MAX_TOKENS` (default 700) with an input side bounded by a 10-item
   evidence budget. A follow-up question costs a second, smaller call.
 - **Railway** bills six services by usage; an idle gated demo is small.

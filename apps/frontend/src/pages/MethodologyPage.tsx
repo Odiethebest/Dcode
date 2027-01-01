@@ -13,6 +13,7 @@ import {
   type Level,
   type Taxonomy,
 } from '@/demo/evalSnapshot';
+import { deployedSynthesis } from '@/demo/deployment';
 import { RUN_GROUNDEDNESS_BAR } from '@/demo/runGuardrail';
 import { cx } from '@/lib/cx';
 
@@ -662,6 +663,12 @@ export default function MethodologyPage() {
             reproducible. Every number on this page is generated from{' '}
             <Mono>{snapshotSource.path}</Mono>, which is committed alongside this code; if a figure
             here disagrees with that directory, the directory is right.
+          </p>
+          <p className="mt-4 max-w-[74ch] font-mono text-[11.5px] leading-relaxed text-ink-3">
+            <b className="font-semibold text-ink">The live demo runs a different model.</b> It
+            writes answers with {deployedSynthesis}, because OpenAI retires{' '}
+            {snapshotSource.synthesis} on 2027-01-14. The evaluation was not repeated with the new
+            model, so these figures describe the recorded run, not the answers you get today.
           </p>
           <p className="mt-4 max-w-[74ch] font-mono text-[11.5px] leading-relaxed text-ink-3">
             <b className="font-semibold text-ink">B0</b> (external code search) is absent from the
