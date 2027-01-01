@@ -10,6 +10,7 @@ import {
   suiteSummary,
   type BaselineName,
 } from '@/demo/evalSnapshot';
+import { deployedSynthesis } from '@/demo/deployment';
 import { RUN_GROUNDEDNESS_BAR } from '@/demo/runGuardrail';
 import { cx } from '@/lib/cx';
 import { GITHUB_URL } from '@/lib/links';
@@ -602,7 +603,9 @@ export default function LandingPage() {
               <span className="text-ink-2">{snapshotSource.path}</span>. B4 and B3 retrieve the same
               candidates; B4 is scored on the evidence it ends up citing, B3 on its top-5, so this
               row compares two scoring rules as well as two systems. The hypothesis still came out{' '}
-              <span className="text-ink-2">{h1Report.decision}</span>.
+              <span className="text-ink-2">{h1Report.decision}</span>. Recorded with{' '}
+              {snapshotSource.synthesis}; the live demo now answers with {deployedSynthesis}, which
+              was not evaluated.
             </p>
           </Reveal>
         </div>

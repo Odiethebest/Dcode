@@ -126,6 +126,21 @@ class LLMClient(ABC):
         return None
 
 
+def _generation_params(*, model: str, max_tokens: int, temperature: float) -> dict[str, Any]:
+    """Output limit and sampling parameters in the form ``model`` expects.
+
+    GPT-6 models reason by default, and reasoning tokens count against the output
+    limit, so a 700-token answer could be cut short or come back empty. Reasoning
+    is turned off for them: this step only phrases evidence that is already
+    retrieved. They also get the limit under its current name and no temperature,
+    since reasoning models reject ``max_tokens`` and may reject sampling controls.
+    Every other model, including OpenAI-compatible endpoints, is called as before.
+    """
+    if model.startswith("gpt-6"):
+        return {"max_completion_tokens": max_tokens, "reasoning_effort": "none"}
+    return {"max_tokens": max_tokens, "temperature": temperature}
+
+
 class OpenAILLMClient(LLMClient):
     """Answer synthesis via the OpenAI Chat Completions API."""
 
@@ -168,9 +183,12 @@ class OpenAILLMClient(LLMClient):
         completion = await self._client.chat.completions.create(
             model=self._model,
             messages=messages,
-            max_tokens=self._max_tokens,
-            temperature=self._temperature,
             stream=True,
+            **_generation_params(
+                model=self._model,
+                max_tokens=self._max_tokens,
+                temperature=self._temperature,
+            ),
         )
         async for chunk in completion:
             if not chunk.choices:
@@ -198,9 +216,12 @@ class OpenAILLMClient(LLMClient):
         completion = await self._client.chat.completions.create(
             model=self._model,
             messages=messages,
-            max_tokens=_CONTEXTUALIZE_MAX_TOKENS,
-            temperature=0.0,
             stream=False,
+            **_generation_params(
+                model=self._model,
+                max_tokens=_CONTEXTUALIZE_MAX_TOKENS,
+                temperature=0.0,
+            ),
         )
         if not completion.choices:
             return None

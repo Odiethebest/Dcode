@@ -10,6 +10,7 @@ import {
   suiteSummary,
   type BaselineName,
 } from '@/demo/evalSnapshot';
+import { deployedSynthesis } from '@/demo/deployment';
 import { RUN_GROUNDEDNESS_BAR } from '@/demo/runGuardrail';
 import MethodologyPage, { leadingBaselineByNdcg } from '@/pages/MethodologyPage';
 
@@ -22,6 +23,12 @@ function renderMethodology() {
 }
 
 describe('MethodologyPage', () => {
+  it('says the live demo runs a model the evaluation did not use', () => {
+    const { container } = renderMethodology();
+    expect(container).toHaveTextContent(`It writes answers with ${deployedSynthesis}`);
+    expect(container).toHaveTextContent('The evaluation was not repeated with the new model');
+  });
+
   it('reports the honest H1 verdict from the snapshot', () => {
     renderMethodology();
     expect(screen.getByText(/currently unsupported/i)).toBeInTheDocument();
