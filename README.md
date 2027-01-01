@@ -1,6 +1,6 @@
 # Dcode: Structure Aware Code Understanding Platform
 
-> A retrieval platform for codebase onboarding. Dcode pairs semantic vector indexing with a static call graph, then queries both through a ReAct agent that returns programmatically verified citations.
+> A retrieval platform for codebase onboarding. Dcode pairs semantic vector indexing with a static call graph, then queries both through a tool-using agent with a rule-based planner. Every citation it returns is checked against the index.
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
@@ -44,7 +44,7 @@ When a new engineer joins a mature codebase, the useful questions are relational
 | Flat vector RAG | Standard RAG implementations | Text similarity only; loses call relationships |
 | General chat assistants | Generic LLM apps | Lacks grounded codebase context; citation hallucination |
 
-Dcode builds a dual index — semantic vectors plus a static call graph — and exposes it through a ReAct agent. Every citation presented as code evidence in a final answer is verified against the index before reaching the user; ordinary inline code remains formatting rather than an implicit citation.
+Dcode builds a dual index — semantic vectors plus a static call graph — and exposes it through a tool-using agent whose planner is rule-based, not LLM-driven. Every citation presented as code evidence in a final answer is verified against the index before reaching the user; ordinary inline code remains formatting rather than an implicit citation.
 
 ### What it handles
 
@@ -54,7 +54,7 @@ Dcode builds a dual index — semantic vectors plus a static call graph — and 
 | Chunk granularity | AST boundary chunks via Python `ast` |
 | Call graph | AST-built symbol table, module import edges, and best-effort intra-repo call edges |
 | Hybrid retrieval | Sparse + dense candidate retrieval, RRF fusion, optional cross-encoder reranking |
-| Multi step reasoning | LangGraph state machine, 11 tools, rule based ReAct loop |
+| Multi step reasoning | LangGraph state machine, 11 tools, rule-based planning loop |
 | Multi-turn follow-ups | Client-supplied bounded history, history-aware cache keys, and standalone-query contextualization |
 | Answer presentation | Current-question language is preserved; Markdown math renders through KaTeX |
 | Hallucination control | Programmatic groundedness check with a required ≥ 95% threshold |

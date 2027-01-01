@@ -429,13 +429,13 @@ Three defences are available, and all three are checkable. It was declared and c
 
 The impact clause uses two forms only: an A/B-level figure from the ledger with its qualifier, or a mechanistic result. There are no throughput, latency, cost or accuracy-lift figures, and the next section explains why.
 
-1. **Designed and built** an end-to-end code-understanding system (FastAPI + LangGraph + PostgreSQL/pgvector + RabbitMQ + Redis + React 18) spanning 7 uv workspace packages, 6 long-running services, 2 model sidecars and 364 automated tests. The four application packages share zero Python imports and communicate only over HTTP, AMQP, SQL and Redis, so the evaluation harness cannot import the system it measures.
+1. **Designed and built** an end-to-end code-understanding system (FastAPI + LangGraph + PostgreSQL/pgvector + RabbitMQ + Redis + React 18) spanning 7 uv workspace packages, 6 long-running services, 2 model sidecars and 480 automated tests. The four application packages share zero Python imports and communicate only over HTTP, AMQP, SQL and Redis, so the evaluation harness cannot import the system it measures.
 
 2. **Built** a citation-verification mechanism in which the server issues the evidence IDs and the model may cite only IDs sent for that request. **Any citation that fails index verification is removed from the answer text**, and the groundedness score uses the ratio before removal, **so removal cannot raise the score**. An answer citing nothing scores 0 rather than full marks, which closes the "say less, score more" exploit.
 
 3. **Implemented** bounded agent orchestration: a 5-node LangGraph state machine and 11 tools with Pydantic argument schemas, path traversal blocked at two layers with a traversal test per filesystem tool. **A step cap of 14 in which failures also consume steps**, raised from 8 after the strongest experimental arm kept terminating at the budget rather than at the planner's decision. Seven early-exit branches, plus a layered failure policy where tool-layer failures degrade and infrastructure failures terminate, with retry counts differing per layer.
 
-4. **Designed** a falsifiable offline evaluation: **a five-tier baseline ladder with a pre-registered conjunctive criterion** where all four comparisons must clear. A frozen 33-question suite with **62 ground-truth chunks**, **hand-labelled by level with no classifier in the code**. Three repeats totalling **495 agent invocations**, separating the stochasticity of generation. Plus a purpose-built **B3.5 control arm** splitting the gain into a call-graph term and a multi-step-evidence term. **That arm is excluded from the criterion in code**, so the rules cannot be changed afterwards.
+4. **Designed** a falsifiable offline evaluation: **a five-tier baseline ladder with a pre-registered conjunctive criterion** where all four comparisons must clear. A frozen 33-question suite with **62 ground-truth chunks**, **hand-labelled by level with no classifier in the code**. Three repeats totalling **396 agent invocations**, separating the stochasticity of generation. Plus a purpose-built **B3.5 control arm** splitting the gain into a call-graph term and a multi-step-evidence term. **That arm is excluded from the criterion in code**, so the rules cannot be changed afterwards.
 
 5. **Built** a hybrid retrieval path: hand-implemented Okapi BM25 (parameters recorded in the run artifact, so the baseline reproduces) alongside pgvector HNSW cosine, fused by **weighted RRF**, reranked by a cross-encoder, then filtering test files after ranking, **cutting them in the candidate set from 47% to 0**. **Ranking excludes provenance and graph distance**, so scoring cannot presuppose the conclusion under test.
 
@@ -483,10 +483,10 @@ These need no background. A reader takes in the magnitude at a glance.
 | **726** | Code chunks indexed from one repository | A real repository, not a toy sample | Brief §4.1 (A) | No |
 | **724 / 37** | Symbols indexed / Python files indexed | Indexing produces a symbol table as well as chunks | Brief §4.1 (C+D / C) | No |
 | **62** | Distinct ground-truth chunks behind the 33 questions | Correctness has an objective anchor, not my judgement | Brief §4.1 (A) | Yes |
-| **364** | Automated test cases | Someone maintains this, not a one-off demo | Inventory tier C (C, 291+73) | Yes |
+| **480** | Passing automated tests (5 more are skipped) | Someone maintains this, not a one-off demo | Inventory tier C (C, 394+86, run 2027-01-02) | Yes |
 | **24,821** | Total lines of code | Large enough to be real, small enough to read | Inventory tier C (derived) | No |
 | **257** | Git commits | Incremental work with a full history | Inventory tier C (C) | No |
-| **495** | Agent invocations in one full evaluation round | An evaluation system, not a handful of examples | Inventory tier C (A, derived) | Yes |
+| **396** | Agent invocations in one full evaluation round | An evaluation system, not a handful of examples | Inventory tier C (A, derived) | Yes |
 | **33 = 5 / 16 / 12** | Questions across three difficulty levels | Questions are tiered, so a weak level shows up | Brief §4.4 (A+B) | Yes |
 | **3** | Repeats of the same configuration | I know a single run can mislead | Brief §4.4 (A) | Yes |
 | **5** | Tiers in the baseline (comparison arm) ladder | There is a reference frame, not self-comparison | Inventory tier C (B) | Yes |
